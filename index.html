@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automated Snake Game</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Automated Snake</h1>
+            <div class="stats">
+                <div class="stat-box">
+                    <span class="label">Score</span>
+                    <span id="score" class="value">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="label">High Score</span>
+                    <span id="highScore" class="value">0</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="game-board-container">
+                <canvas id="gameCanvas" width="400" height="400"></canvas>
+                <div id="overlay" class="overlay hidden">
+                    <h2 id="overlayMessage">Game Over</h2>
+                    <button id="restartBtn">Restart System</button>
+                </div>
+            </div>
+            
+            <div class="controls">
+                <button id="pauseBtn">Pause Simulation</button>
+                <button id="stepBtn" disabled>Step Forward</button>
+                <div class="speed-control">
+                    <label for="speedSlider">Simulation Speed:</label>
+                    <input type="range" id="speedSlider" min="10" max="200" value="50" step="10">
+                </div>
+            </div>
+            
+            <div class="info-panel">
+                <h3>System Status</h3>
+                <p>Current Target: <span id="targetStatus">Food</span></p>
+                <p>Path Length: <span id="pathLength">0</span> steps</p>
+                <p>Strategy: <span id="strategyType">A* Shortest Path</span></p>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
